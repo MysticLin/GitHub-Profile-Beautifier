@@ -1,0 +1,7 @@
+/src/*.html
+/src/commits.json
+/src/README.md
+/src/profile-ready/
+/src/assets/calendar/
+/src/assets/projects/
+__pycache__/

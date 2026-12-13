@@ -1,0 +1,92 @@
+.options{position:sticky;top:0;z-index:20;background:#f7f9fcf7;border-bottom:1px solid #dbe4ec;box-shadow:0 2px 10px #34567808}
+.switches,.choices,.effects,.segmented,.effects button{display:flex;align-items:center}
+.switches{max-width:904px;margin:auto;padding:11px 32px;justify-content:space-between;gap:10px;color:#49607a;font-size:13px}
+.choices{gap:10px}
+.segmented{border-radius:7px;background:#e8eef5;padding:3px}
+.segmented button,#compare{border-radius:5px;padding:4px 13px;line-height:21px}
+.segmented button[aria-pressed=true]{background:white;color:#1c5492;box-shadow:0 1px 4px #1e355521;font-weight:600}
+.effects{gap:22px}
+.effects button{gap:6px;padding:6px 2px}
+.effects i{display:block;padding:3px;width:27px;height:16px;border-radius:20px;background:#b7c4d1}
+.effects i:before{display:block;content:"";background:white;width:10px;height:10px;border-radius:50%}
+.effects [aria-checked=true] i{background:#416da4}
+.effects [aria-checked=true] i:before{margin-left:11px}
+#compare{color:#335981;border:1px solid #c5d3e3;background:white;min-width:90px}
+#compare:hover,#compare[aria-pressed=true]{background:#e2edff}
+header{position:relative;isolation:isolate}
+h1{width:min(420px,100%);margin:auto;position:relative}
+.wordmark{overflow:visible}
+.gradient .letters{fill:url(#word)}
+.gradient header:before{position:absolute;z-index:-2;content:"";inset:-32px -10px -28px;background:linear-gradient(114deg,#cefff3 0%,#d5edff 28%,#eadfff 59%,#ffe1e6 82%,#fff4cd);mask-image:radial-gradient(ellipse 51% 51%,black 5%,transparent 100%)}
+.star{transform-box:fill-box}
+.meteor{display:none;position:absolute;top:-16%;left:75%;width:6px;height:6px;background:#ffae60;box-shadow:5px -3px #ffc873,10px -6px #ffdd9d,15px -9px #ffd898aa,20px -12px #ffdcaa66}
+.life .meteor{display:block;animation:meteor 8s steps(27,end) infinite}
+.life .star{animation:twinkle 3.6s steps(4,end) infinite}
+.glow .wordmark{filter:drop-shadow(0 0 3px #649dff61) drop-shadow(0 0 11px #9176ff55)}
+.glow .star{filter:drop-shadow(0 0 1px #ffb757)}
+.badges{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:18px auto 0;padding:0;list-style:none}
+[data-badges="0"] .badges{display:none}
+.badges li{position:relative;display:flex;justify-content:center;align-items:center;line-height:1;gap:7px;min-height:29px;padding:5px 11px;white-space:nowrap}
+.badges svg{width:16px;height:16px}
+[data-badges="1"] .badges li{background:var(--bg);color:var(--ink2);font:700 11px/1.2 "Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}
+[data-badges="2"] .badges li{--step:polygon(0 5px,3px 5px,3px 2px,6px 2px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 2px,calc(100% - 3px) 2px,calc(100% - 3px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 3px) calc(100% - 5px),calc(100% - 3px) calc(100% - 2px),calc(100% - 6px) calc(100% - 2px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),3px calc(100% - 2px),3px calc(100% - 5px),0 calc(100% - 5px));color:var(--accent);font:600 13px/1 var(--mono);isolation:isolate}
+[data-badges="2"] .badges li::before,[data-badges="2"] .badges li::after{position:absolute;inset:0;clip-path:var(--step);content:"";background:color-mix(in srgb,var(--accent) 42%,white);z-index:-1}
+[data-badges="2"] .badges li::after{inset:1px 1px 3px;background:var(--paper2)}
+.glow .badges li{filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--accent) 20%,transparent))}
+article{--tint:#e66c62}
+article:nth-child(2){--tint:#e69e23}
+article:nth-child(3){--tint:#4f9ade}
+article:nth-child(4){--tint:#35ac84}
+.glow article::before{border-image-slice:18 fill;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tint) 34%,transparent))}
+.gradient article::after{inset:2px 2px 5px;clip-path:polygon(0 12px,4px 12px,4px 8px,8px 8px,8px 4px,12px 4px,12px 0,100% 0,100% 100%,12px 100%,12px calc(100% - 4px),8px calc(100% - 4px),8px calc(100% - 8px),4px calc(100% - 8px),4px calc(100% - 12px),0 calc(100% - 12px));background:linear-gradient(104deg,color-mix(in srgb,var(--tint) 14%,white),transparent 64%);opacity:1}
+.gradient article:hover::after{background:linear-gradient(104deg,color-mix(in srgb,var(--tint) 21%,white),transparent 80%)}
+.symbol{width:24px;position:relative;pointer-events:none}
+.glow .symbol{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tint) 58%,transparent))}
+.life .heart svg{animation:pulse 4.6s steps(3,end) infinite}
+.life .crown:after{content:"";position:absolute;top:0;right:-1px;width:3px;height:3px;background:#ffbf24;box-shadow:0 -3px #ffbf24,3px 0 #ffbf24,0 3px #ffbf24,-3px 0 #ffbf24;animation:sparkle 4.5s steps(4,end) infinite}
+.life .eye{transform-origin:center;transform-box:fill-box;animation:blink 5s infinite}
+.life .book-bookmark svg{transform-origin:bottom left;animation:nod 6.2s steps(4,end) infinite}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+footer a{margin-left:auto}
+.yard{display:none;position:relative;width:min(44%,280px);height:48px}
+.life .yard{display:block}
+.kitten{width:50px;position:absolute;bottom:0;animation:walk 18s linear infinite}
+.kitten:before{content:"";position:absolute;inset:auto 4px 0;height:4px;background:#e3e9f1}
+.kitten svg{position:relative}
+.kitten .walk{animation:steps 18s step-end infinite}
+.pawA{animation:paw .36s step-end infinite}
+.pawB{animation:paw .36s -.18s step-end infinite}
+.sit{animation:sit 18s step-end infinite}
+.nap{animation:nap 18s step-end infinite}
+.sleep{position:absolute;bottom:21px;right:-9px;color:#567998;font:bold 11px var(--mono);animation:nap 18s step-end infinite,drift 1.7s steps(5,end) infinite}
+@keyframes twinkle{0%,40%,100%{opacity:1}65%{opacity:.18}}
+@keyframes meteor{0%,14%{opacity:0;transform:translate(0,0)}16%{opacity:1}25%,100%{opacity:0;transform:translate(-112px,52px)}}
+@keyframes pulse{0%,19%,100%{transform:scale(1)}5%,13%{transform:scale(1.21)}9%{transform:scale(.98)}}
+@keyframes sparkle{0%,25%,52%,100%{opacity:0;transform:scale(.4)}36%{opacity:1;transform:scale(1.2)}}
+@keyframes blink{0%,47%,52%,100%{transform:scaleY(1)}49%,50%{transform:scaleY(.1)}}
+@keyframes nod{0%,65%,85%,100%{transform:rotate(0)}72%{transform:rotate(-10deg)}79%{transform:rotate(4deg)}}
+@keyframes walk{0%{left:0}21%,60%{left:calc(100% - 53px)}81%,100%{left:0}0%,59.99%,100%{transform:scaleX(1)}60%,99.99%{transform:scaleX(-1)}}
+@keyframes steps{0%,60%{opacity:1}21%,81%{opacity:0}}
+@keyframes paw{0%{visibility:visible}50%{visibility:hidden}}
+@keyframes sit{0%,30%,60%{opacity:0}21%,54%,81%{opacity:1}}
+@keyframes nap{0%,54%{opacity:0}30%{opacity:1}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.static main *,.static main *::after{animation-play-state:paused!important}
+@media(max-width:740px){
+  .switches{flex-wrap:wrap;padding:8px 16px;gap:4px 12px}
+  .effects{order:3;width:100%;justify-content:center;gap:22px}
+  .options{position:relative}
+  .badges{gap:5px;max-width:370px}
+  .badges li{padding:5px 8px;gap:4px;min-height:26px}
+  .badges svg{width:14px;height:14px}
+  [data-badges="1"] .badges li{font-size:10px;letter-spacing:.25px}
+  [data-badges="2"] .badges li{font-size:12px}
+  .choices{gap:6px}
+  .segmented button,#compare{padding:4px 10px}
+  #compare{min-width:76px}
+}
+@media(max-width:415px){.badges{max-width:275px}}
+@media(prefers-reduced-motion:reduce){
+  main *,main *::after{animation:none!important}
+  .walk,.nap,.sleep,.meteor{display:none!important}
+}

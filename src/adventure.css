@@ -1,0 +1,82 @@
+header{padding:2px 0}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.sky>div{display:none;position:absolute;inset:0}
+[data-season="winter"] .winter,[data-season="spring"] .spring,[data-season="summer"] .summer,[data-season="fall"] .fall{display:block}
+.gradient[data-season="spring"] header:before{background:linear-gradient(116deg,#d2fff2,#fce8fe 55%,#ffcdda)}
+.gradient[data-season="summer"] header:before{background:linear-gradient(116deg,#dcff95,#d3fbfc 54%,#fff7ad)}
+.gradient[data-season="fall"] header:before{background:linear-gradient(116deg,#ffdda0,#ffe9d7 35%,#ffe2ed 70%,#e6dafa)}
+.gradient[data-season="winter"] header:before{background:linear-gradient(116deg,#bbf3ff,#d9e6ff 35%,#eedfff 69%,#ffe7ec)}
+.progress{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:30px auto 0;min-height:66px;border-block:1px dashed var(--line);padding:9px 4px}
+.slot,.rewards,.prize{display:flex;align-items:center}
+.slot{gap:12px;min-width:0}
+.slot svg{width:29px;flex:none}
+.slot strong{display:block;font:600 14px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.slot small{display:block;font:12px/1.6 var(--mono);color:var(--dim,#647c95)}
+.rewards{gap:clamp(15px,3vw,35px)}
+.prize{font-size:13px;gap:9px;white-space:nowrap}
+.prize svg{width:27px}
+.prize:hover svg{transform:translateY(-2px)}
+.petBox{width:120px;text-align:center;flex:none;position:relative}
+.petBox .pet{width:110px;margin:-8px auto 1px;position:static;animation:none;opacity:1}
+.petBox small{display:block;font:12px/1.4 var(--mono);color:var(--dim,#637d9a)}
+.activity{margin-top:16px}
+.star-day{pointer-events:none;animation:daySpark 2.2s ease-in-out infinite}
+@keyframes daySpark{0%,100%{opacity:1}45%{opacity:.35}}
+.static .star-day{animation:none}
+footer{justify-content:flex-end}
+.night{color-scheme:dark;--ink:#e2eaf7;--line:#334056;--dim:#aec0d8;--link:#90caff;color:var(--ink);background:#101823;min-height:100vh}
+.night .gradient,.night header{color:#d5e9ff}
+.night header:before{opacity:.22}
+.night .wordmark>path[fill="#c2d9eb"]{fill:#273956}
+.night .wordmark stop:nth-child(1){stop-color:#61d6ee}
+.night .wordmark stop:nth-child(2){stop-color:#93bcff}
+.night .wordmark stop:nth-child(3){stop-color:#ceacff}
+.night .wordmark stop:nth-child(4){stop-color:#ffb5ad}
+.night[data-badges="2"] .badges li{color:var(--paper2)}
+.night[data-badges="2"] .badges li:after{background:color-mix(in srgb,var(--accent) 36%,#172233)}
+.night[data-badges="2"] .badges li:before{background:color-mix(in srgb,var(--accent) 72%,#b0caea)}
+.night .period,.night .key,.night article p,.night .controls button{color:#b7cce2}
+.night #inspect.on{color:#ffb375}
+.night .focus-day{fill:#ffc773}
+.night .key span:first-child i b{background:#26374c!important}
+.night .calendar rect[fill=white]{fill:#101823}
+.night .calendar rect[fill="#ecf1f5"]{fill:#26374c}
+.night .calendar rect[fill="#ebe6fa"]{fill:#383654}
+.night .calendar text{fill:#b8cbe6}
+.night .calendar text[fill="#344f69"]{fill:#e3ebff}
+.night .calendar .reading text{fill:#ffcb9b}
+.night article::before{border-image-source:var(--nightEdge);opacity:.85}
+.night.gradient article::after{background:linear-gradient(100deg,color-mix(in srgb,var(--tint) 14%,#131f31),transparent 77%)}
+.night.gradient article:hover::after{background:linear-gradient(110deg,color-mix(in srgb,var(--tint) 24%,#131f31),transparent 85%)}
+.night .symbol{filter:brightness(1.35)}
+.lab{background:#f2f6fb;border-bottom:1px solid #d0dce9;font:13px/1.5 "Microsoft YaHei UI",sans-serif}
+.lab>div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:904px;margin:auto;padding:12px 32px;flex-wrap:wrap}
+.lab label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.lab select{border:1px solid #b8cbe0;background:white;color:#24486d;padding:6px 8px;font:inherit;border-radius:5px;cursor:pointer}
+.lab strong{color:#456788}
+.night .lab{background:#172435;border-color:var(--line)}
+.night .lab strong{color:#b3ceee}
+.night .lab select{color:var(--ink);background:#101823;border-color:#425b78}
+@media(max-width:720px){
+  .progress{gap:7px;display:grid;grid-template-columns:1fr auto;margin-top:22px;padding:9px 3px 12px}
+  .rewards{grid-row:2;grid-column:1/-1;justify-content:center;gap:34px}
+  .prize svg{width:22px}
+  .prize{gap:6px;font-size:12px}
+  .petBox{grid-row:1;grid-column:2;width:94px}
+  .petBox .pet{width:88px}
+  .slot strong{font-size:13px}
+  .slot small{font-size:11px}
+  .slot{gap:8px}
+  .slot svg{width:24px}
+  .lab>div{padding:10px 14px;gap:8px}
+  .lab select{padding:5px 3px}
+  .lab strong{display:none}
+  .lab label:last-child{width:100%;justify-content:center}
+  .sky .flake:nth-child(3n){display:none}
+  .sky .flake{max-width:8px}
+  .sky i:nth-child(2n){top:87%!important}
+  .sky i:nth-child(odd){top:5%!important}
+  .sky i:nth-child(5n){top:55%!important}
+  .activity{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.star-day{animation:none}}
