@@ -25,6 +25,12 @@ node src/refresh.mjs
 
 Open `src/MysticLin-demo.html` to switch seasons, replay the cat's day and inspect the calendar. The generated README and SVGs are in `src/profile-ready/`. To rebuild from a previous local snapshot, run `node src/build.mjs`.
 
+## Edit the introduction
+
+Click either card or **编辑介绍** in the demo to edit its heading and two lines. The demo saves drafts in the current browser when local storage is available. **还原配置** restores the values bundled at build time. Clear all three fields to hide one side. Long lines end with an ellipsis in the image.
+
+Choose **导出 intro.json**, replace [intro.json](intro.json) in the project root with the download, then run `node src/build.mjs` again. You can also edit the JSON directly. The build produces light and dark headers, with the cards below the name on mobile. The editor and browser drafts stay local. The profile workflow uses a pinned generator revision, so the live profile only picks up a new configuration when that revision is updated.
+
 ## Source
 
 - [Calendar and animation paths](src/calendar.mjs)

@@ -80,3 +80,39 @@ footer{justify-content:flex-end}
   .activity{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){.star-day{animation:none}}
+
+.identity{display:grid;grid-template-columns:25% minmax(0,1fr) 25%;align-items:center;max-width:800px;margin:auto}
+.identity h1{min-width:0;width:100%}
+.identity .wordmark{display:block;width:100%;height:auto}
+.intro svg{display:block;width:100%;max-width:196px;height:auto;margin:auto}
+.night .intro [fill="#f1fcff"]{fill:#142d39}
+.night .intro [fill="#fbf7ff"]{fill:#28223e}
+.night .intro [fill="#146c82"]{fill:#8eddea}
+.night .intro [fill="#7945ac"]{fill:#d6b4ff}
+.night .intro [fill="#223f5c"]{fill:#e2eaf7}
+.night .intro [fill="#536779"]{fill:#b7cce2}
+body:has(#editor) .intro:not(:empty){cursor:pointer}
+body:has(#editor) .intro:hover{transform:translateY(-2px)}
+.lab button,#editor input{border:1px solid #b8cbe0;background:white;color:#24486d;border-radius:5px;padding:6px 10px;font:inherit}
+.lab button:hover{border-color:var(--link)}
+.lab #editIntro,.lab #downloadIntro{background:#285e92;color:white;border-color:#285e92}
+.lab #editIntro:hover,.lab #downloadIntro:hover{background:#164b80}
+#editor:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;max-width:904px;margin:auto;padding:0 32px 14px}
+#editor fieldset{border:0;padding:0;margin:0;min-width:0}
+#editor legend{font-weight:600;margin-bottom:4px}
+#editor label{display:grid;grid-template-columns:auto 1fr;gap:10px;margin:4px 0}
+#editor input{min-width:0;width:100%;padding:4px 8px}
+.editActions{display:flex;align-items:center;gap:10px;grid-column:1/-1;flex-wrap:wrap}
+#introNote{font-size:12px;color:var(--dim,#556f88)}
+.night .lab button[type="reset"],.night #editor input{color:var(--ink);background:#101823;border-color:#425b78}
+@media(max-width:760px){
+  .identity{grid-template-columns:repeat(2,minmax(0,1fr));max-width:400px;gap:8px}
+  .identity h1{grid-area:1/1/2/-1}
+  .identity .right{grid-column:2}
+  .identity:has(.left:empty):has(.right:empty){row-gap:0}
+  .identity .intro:empty{display:none}
+  #editor:not([hidden]){padding:0 14px 12px;gap:8px}
+  #editor label{display:block;font-size:12px}
+  #editor input{display:block;font-size:14px}
+  .lab>div{justify-content:center}
+}

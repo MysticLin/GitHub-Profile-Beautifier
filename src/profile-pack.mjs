@@ -1,6 +1,7 @@
 // A portable README uses animated SVG images. No browser-side JS or external counters.
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs'
 import {pict,kitten,catCSS,weather} from './progress.mjs'
+import {introCard} from './intro.mjs'
 const read=f=>readFileSync(f,'utf8')
 const size=(svg,x,y,w,h=w)=>svg.replace(/<svg[^>]*>/,s=>s.replace(/ (width|height|x|y)="[^"]+"/g,'').replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" `))
 const wrap=(w,h,content)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Segoe UI,Microsoft YaHei UI,sans-serif"><style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${content}</svg>`
@@ -11,7 +12,8 @@ function night(svg){
     .replace('<svg ','<svg color="#c8daf1" ')
     .replace(/(<text [^>]*?)fill="(?:#07634f|#b32d47|#573ca2|#1e5197)"/g,'$1fill="#ffd59f"')
 }
-function hero(sprites,season){
+Object.assign(map,{'#f1fcff':'#142d39','#fbf7ff':'#28223e','#146c82':'#8eddea','#7945ac':'#d6b4ff'})
+function hero(sprites,season,intro,small=false){
   const art=weather(season).split('</i>').filter(Boolean).map((v,i)=>{
     const [,x,y,sz]=v.match(/left:(\d+)%;top:(\d+)%;width:(\d+)px/)
     const svg=v.slice(v.indexOf('<svg'))
@@ -20,7 +22,14 @@ function hero(sprites,season){
   const wash={spring:'#ffadd7',summer:'#96ebe0',fall:'#f7b979',winter:'#aacfff'}[season]
   const back=`<defs><radialGradient id="wash"><stop stop-color="${wash}" stop-opacity=".39"/><stop offset="1" stop-color="${wash}" stop-opacity="0"/></radialGradient></defs>
   <ellipse cx="400" cy="54" rx="400" ry="54" fill="url(#wash)"/><style>.star{animation:twinkle 3s infinite}.letters{fill:url(#word)}@keyframes twinkle{50%{opacity:.28}}@keyframes float{0%{transform:translate(-5px,-7px);opacity:.32}100%{transform:translate(6px,8px);opacity:1}}</style>`
-  return wrap(800,110,back+art+size(sprites.logo,190,21,420,68))
+  const cards=['left','right'].map((side,i)=>{
+    const card=introCard(side,intro[side])
+    if(!card)return ''
+    return small ? size(card,i*204,83,196,84) : size(card,8+i*588,13,196,84)
+  }).join('')
+  if(small)return wrap(400,cards?170:80,
+    '<g transform="translate(0 10) scale(.5)">'+back+art+'</g>'+size(sprites.logo,0,7,400,65)+cards)
+  return wrap(800,110,back+art+size(sprites.logo,190,21,420,68)+cards)
 }
 function badges(stack){
   let x=0
@@ -46,7 +55,7 @@ function status(sprites,day,slot,stat,narrow){
     ${size(kitten(sprites,day.n),w-120,2,112,52)}
     ${label(w-101,64,day.date.slice(5).replace('-','/')+' · '+day.n+' 次','#6e8398',12)}`)
 }
-export function pack({sprites,season,slot,day,stat}){
+export function pack({sprites,season,slot,day,stat,intro}){
   const dir='profile-ready'
   mkdirSync(dir+'/assets',{recursive:true})
   const put=(key,svg,dark=night(svg))=>{
@@ -60,12 +69,13 @@ export function pack({sprites,season,slot,day,stat}){
       '<img width="'+width+'" src="assets/'+key+'.svg" alt="'+alt+'"></picture>'
   }
   let md=read('README.md')
-  put('header',hero(sprites,season))
+  put('header',hero(sprites,season,intro))
+  put('header-small',hero(sprites,season,intro,true))
   const stack=badges(sprites.stack)
   writeFileSync(dir+'/assets/stack.svg',stack)
   put('save',status(sprites,day,slot,stat,false))
   put('save-small',status(sprites,day,slot,stat,true))
-  md=md.replace(/<img src="assets\/mysticlin.svg"[^>]*>/,picture('header','MysticLin','100%'))
+  md=md.replace(/<img src="assets\/mysticlin.svg"[^>]*>/,picture('header','MysticLin','100%','header-small'))
     .replace('</samp></p>','</samp></p>\n\n<p align="center"><img src="assets/stack.svg" width="435" alt="Unity · C# · C++ · JavaScript · Git"></p>\n\n<p align="center"><a href="'+slot.href+'">'+picture('save','最近存档 '+slot.name+' '+slot.date+'，连续 '+stat.best+' 天，单日最高 '+stat.peak+' 次','100%','save-small')+'</a></p>')
   md=md.replace(/<picture><source [^>]*><img src="assets\/calendar\/(\w+).svg" width="390" alt="([^"]+)"><\/picture>/g,(_,key,alt)=>{
     for(const file of [key,key+'-still']){
